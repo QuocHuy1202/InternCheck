@@ -1,3 +1,4 @@
+import certifi
 from pymongo import ASCENDING, MongoClient, ReturnDocument
 from pymongo.database import Database
 
@@ -9,7 +10,10 @@ _client: MongoClient | None = None
 def get_client() -> MongoClient:
     global _client
     if _client is None:
-        _client = MongoClient(settings.MONGODB_URI, serverSelectionTimeoutMS=10000)
+        kwargs = {"serverSelectionTimeoutMS": 10000}
+        if settings.MONGODB_URI.startswith("mongodb+srv://") or "tls=true" in settings.MONGODB_URI.lower():
+            kwargs["tlsCAFile"] = certifi.where()
+        _client = MongoClient(settings.MONGODB_URI, **kwargs)
     return _client
 
 
