@@ -13,7 +13,7 @@ import {
   Wifi,
   X,
 } from "lucide-react";
-import api, { downloadExcel } from "../api/client";
+import api, { downloadExcel, getMediaUrl } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 
 function formatTime(iso, locale) {
@@ -741,7 +741,7 @@ export default function AdminPage() {
                 </p>
                 {photoModal.check_in_photo ? (
                   <img
-                    src={photoModal.check_in_photo}
+                    src={getMediaUrl(photoModal.check_in_photo)}
                     alt="Check-in"
                     className="w-full h-48 object-cover rounded-xl border"
                   />
@@ -757,7 +757,7 @@ export default function AdminPage() {
                 </p>
                 {photoModal.check_out_photo ? (
                   <img
-                    src={photoModal.check_out_photo}
+                    src={getMediaUrl(photoModal.check_out_photo)}
                     alt="Check-out"
                     className="w-full h-48 object-cover rounded-xl border"
                   />

@@ -8,7 +8,7 @@ import {
   ShieldAlert,
   Wifi,
 } from "lucide-react";
-import api from "../api/client";
+import api, { getMediaUrl } from "../api/client";
 import WebcamCapture from "../components/WebcamCapture";
 import { useI18n } from "../i18n/I18nContext";
 
@@ -229,7 +229,7 @@ export default function CheckInPage() {
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-slate-500">{t("checkin.checkInPhoto")}</p>
                 <img
-                  src={todayRecord.check_in_photo}
+                  src={getMediaUrl(todayRecord.check_in_photo)}
                   alt="Check-in"
                   className="w-full h-40 object-cover rounded-xl border border-slate-200"
                 />
@@ -239,7 +239,7 @@ export default function CheckInPage() {
               <div className="space-y-1.5">
                 <p className="text-xs font-medium text-slate-500">{t("checkin.checkOutPhoto")}</p>
                 <img
-                  src={todayRecord.check_out_photo}
+                  src={getMediaUrl(todayRecord.check_out_photo)}
                   alt="Check-out"
                   className="w-full h-40 object-cover rounded-xl border border-slate-200"
                 />

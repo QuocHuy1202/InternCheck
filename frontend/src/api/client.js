@@ -1,8 +1,20 @@
 import axios from "axios";
 
+const API_BASE = import.meta.env.VITE_API_URL || "/api";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "/api",
+  baseURL: API_BASE,
 });
+
+export function getMediaUrl(path) {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  if (API_BASE.startsWith("http://") || API_BASE.startsWith("https://")) {
+    const backendOrigin = API_BASE.replace(/\/api\/?$/, "");
+    return `${backendOrigin}${path}`;
+  }
+  return path;
+}
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("access_token");

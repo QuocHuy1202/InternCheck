@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
-import api from "../api/client";
+import api, { getMediaUrl } from "../api/client";
 import { useI18n } from "../i18n/I18nContext";
 
 function formatTime(iso, locale) {
@@ -212,7 +212,7 @@ export default function CalendarPage() {
                       {t("checkin.checkInPhoto")}
                     </p>
                     <img
-                      src={selectedDay.record.check_in_photo}
+                      src={getMediaUrl(selectedDay.record.check_in_photo)}
                       alt="Check-in"
                       className="w-full h-28 object-cover rounded-xl border border-slate-200"
                     />
@@ -224,7 +224,7 @@ export default function CalendarPage() {
                       {t("checkin.checkOutPhoto")}
                     </p>
                     <img
-                      src={selectedDay.record.check_out_photo}
+                      src={getMediaUrl(selectedDay.record.check_out_photo)}
                       alt="Check-out"
                       className="w-full h-28 object-cover rounded-xl border border-slate-200"
                     />
